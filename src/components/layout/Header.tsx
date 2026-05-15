@@ -69,6 +69,7 @@ const Header = () => {
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
+      </div>
 
       {/* Mobile Menu */}
       {isMenuOpen && (
