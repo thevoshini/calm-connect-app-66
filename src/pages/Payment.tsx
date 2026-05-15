@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { addNotification } from "@/lib/notifications";
 import {
   CreditCard,
   Lock,
@@ -59,10 +60,31 @@ const Payment = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsProcessing(true);
-    
+
     // Simulate payment processing
     setTimeout(() => {
       setIsProcessing(false);
+
+      // Add in-app notifications for payment, booking and reminder
+      addNotification({
+        type: "payment",
+        title: "Payment successful",
+        message: `Your payment of $${amount} to ${therapist.name} was processed successfully.`,
+        link: "/dashboard",
+      });
+      addNotification({
+        type: "booking",
+        title: "Session booked",
+        message: `Your appointment with ${therapist.name} on ${date} at ${time} is confirmed.`,
+        link: "/dashboard",
+      });
+      addNotification({
+        type: "reminder",
+        title: "Reminder set",
+        message: `We'll remind you 1 hour before your session with ${therapist.name} on ${date}.`,
+        link: "/dashboard",
+      });
+
       navigate("/payment-success");
     }, 2000);
   };
